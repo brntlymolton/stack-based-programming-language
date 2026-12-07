@@ -1,0 +1,31 @@
+## Stack-Based Programming Language
+
+This is a language written entirely by me, called blang. Blang uses a stack for memory, where values can be pushed to the stack, popped off the stack, operated on, or compared, there are also commands that show you the state of the stack, go to other places in the program, or end the program entirely. Programs are interpreted, not compiled, and run sequentially unless a jump modifies the program counter. On top of writing programs and running them, commands can be entered one at the time, where individual operations can be done.
+
+### Commands
+---
+PUSH \<value\>: Places value onto the top of the stack. 
+
+POP: Deletes the value on top of the stack. 
+
+ADD: Adds the top and second-to-top value together and pushes the result to the stack, while popping off the operands. 
+
+SUB: Subtracts the second-to-top value by the top value and pushes the result to the stack, while popping off the operands. 
+
+MUL: Multiplies the top and second-to-top value and pushes the result to the stack, while popping off the operands. 
+
+DIV: Divides the second-to-top value by the top value and pushes the result to the stack, while popping off the operands. 
+
+DUP: Pushes the top value on the stack onto the top of the stack. 
+
+SWAP: Swaps the position of the top and second-to-top value on the stack. 
+
+PRINT: Prints the top item on the stack without removing it. 
+
+JMP \<value\>: Jumps to the program instruction index at value or a label with the name of value while preserving the value on top of the stack. 
+
+JZ \<value\>: Performs a JMP if the value on top of the stack equals zero while preserving the value on top of the stack. 
+
+JNZ \<value\>: Performs a JMP if the value on top of the stack does not equal zero while preserving the value on top of the stack. 
+
+EQ \<value\>: Performs a JMP if the value on top of the stack equals the second-to-top value while preserving the values. 
