@@ -6,6 +6,7 @@ class Instruction: # Used to create objects with an opcode and optionally a valu
 class Parser:
     def __init__(self):
         self.vaild_ops = ['PUSH', 'POP', 'ADD', 'SUB', 'MUL', 'DIV', 'DUP', 'SWAP', 'PRINT', 'JMP', 'JZ', 'JNZ', 'JEQ']
+        self.labels = {}
 
     def validate(self, instruction: list):
         if not instruction:
@@ -31,6 +32,8 @@ class Parser:
                 raise ValueError(f'{current_instruction[0]} requires a value.')
             return Instruction(current_instruction[0])
 
+        if current_instruction[1] in self.labels:
+            current_instruction[1] = self.labels[current_instruction[1]]
         try:
             value = float(current_instruction[1])
         except ValueError as exc:
@@ -38,8 +41,23 @@ class Parser:
         return Instruction(current_instruction[0], value)
 
     def parse_program(self, program: str):
-        final_program = []
+        self.labels = {}
+        index = 0
+        temp_program = []
         for line in program.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            elif line[-1] == ':':
+                self.labels[line[:-1]] = index
+                continue
+            else:
+                temp_program.append(line)
+                index += 1
+                continue
+
+        final_program = []
+        for line in temp_program:
             line = line.strip()
             if line:
                 final_program.append(self.parse_instruction(line))

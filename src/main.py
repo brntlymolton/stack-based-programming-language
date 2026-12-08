@@ -1,18 +1,6 @@
 from constructors import VM, Parser
 
 virtual_machine = VM('''
-PUSH 0
-PUSH 10
-PUSH 2
-SUB
-SWAP
-PUSH 1
-ADD
-SWAP
-JZ 10
-JMP 2
-POP
-PRINT
 ''')
 parser = Parser()
 
