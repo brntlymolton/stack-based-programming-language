@@ -2,6 +2,7 @@ DONE: Fix comment on DIV method
 
 DONE: Create a seperate method that parses an entire program
 DONE: Find labels in a program and store their index
-TODO: Write a label validation method
+DONE: Write a label validation method
 DONE: Make the labels usable with a jump
 DONE: Make the labels work with jump variations
+TODO: Update readme on labels

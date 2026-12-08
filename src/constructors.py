@@ -20,6 +20,19 @@ class Parser:
         if len(instruction) == 2 and instruction[0] not in ['PUSH', 'JMP', 'JZ', 'JNZ', 'JEQ']:
             raise ValueError('Only PUSH, JMP, JZ, JNZ, and JEQ accept a value.')
 
+    def validate_label(self, label: str):
+        if len(label) < 2:
+            raise ValueError('Labels must have a name.')
+        
+        if not label[0].islower():
+            raise ValueError('Labels must start with a lowercase letter.')
+        for char in label[:-1]:
+            if not char.isalnum() and not char == '_':
+                raise ValueError(f'Label "{label[:-1]}" syntax is invalid.')
+
+        if label[:-1] in self.labels:
+            raise ValueError(f'Label "{label[:-1]}" already exists.')
+
     def parse_instruction(self, instruction: str):
         if not isinstance(instruction, str):
             raise ValueError('Instruction must be text.')
@@ -49,6 +62,7 @@ class Parser:
             if not line:
                 continue
             elif line[-1] == ':':
+                self.validate_label(line)
                 self.labels[line[:-1]] = index
                 continue
             else:
