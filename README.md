@@ -28,4 +28,4 @@ JZ \<value\>: Performs a JMP if the value on top of the stack equals zero while 
 
 JNZ \<value\>: Performs a JMP if the value on top of the stack does not equal zero while preserving the value on top of the stack. 
 
-EQ \<value\>: Performs a JMP if the value on top of the stack equals the second-to-top value while preserving the values. 
+JEQ \<value\>: Performs a JMP if the value on top of the stack equals the second-to-top value while preserving the values. 
