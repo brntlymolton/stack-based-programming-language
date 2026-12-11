@@ -22,6 +22,8 @@ This is a language written entirely by me, called blang. Blang uses a stack-base
 
 -`PRINT`: Prints the top item on the stack without removing it. 
 
+-`HALT`: Stops program execution.
+
 -`JMP <value>`: Jumps to the program instruction index at value or a label with the name of value.
 
 -`JZ <value>`: Performs a JMP if the value on top of the stack equals zero while preserving the value on top of the stack. 

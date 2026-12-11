@@ -7,3 +7,5 @@ DONE: Write a label validation method
 DONE: Make the labels usable with a jump
 DONE: Make the labels work with jump variations
 DONE: Update readme on labels
+
+DONE: Make a working halt method

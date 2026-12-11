@@ -5,7 +5,7 @@ class Instruction: # Used to create objects with an opcode and optionally a valu
 
 class Parser:
     def __init__(self):
-        self.vaild_ops = ['PUSH', 'POP', 'ADD', 'SUB', 'MUL', 'DIV', 'DUP', 'SWAP', 'PRINT', 'JMP', 'JZ', 'JNZ', 'JEQ']
+        self.vaild_ops = ['PUSH', 'POP', 'ADD', 'SUB', 'MUL', 'DIV', 'DUP', 'SWAP', 'PRINT', 'JMP', 'JZ', 'JNZ', 'JEQ', 'HALT']
         self.labels = {}
 
     def validate(self, instruction: list):
@@ -87,7 +87,7 @@ class VM:
                 instruction.value = float(instruction.value)
         self.pc = 0
         self.running = True
-        self.valid_ops = ['PUSH', 'POP', 'ADD', 'SUB', 'MUL', 'DIV', 'DUP', 'SWAP', 'PRINT', 'JMP', 'JZ', 'JNZ', 'JEQ']
+        self.valid_ops = ['PUSH', 'POP', 'ADD', 'SUB', 'MUL', 'DIV', 'DUP', 'SWAP', 'PRINT', 'JMP', 'JZ', 'JNZ', 'JEQ', 'HALT']
 
     def add_to_program(self, instruction: Instruction): # Used to extend the program being run
         if instruction.op == 'PUSH' and instruction.value is not None:
@@ -263,6 +263,9 @@ class VM:
                     self.swap()
                 elif instruction.op == 'PRINT':
                     self.print_()
+                elif instruction.op == 'HALT':
+                    self.halt()
+                    return
                 elif instruction.op == 'JMP':
                     self.jmp(instruction)
                     return
