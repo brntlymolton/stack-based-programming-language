@@ -1,0 +1,12 @@
+PUSH 0
+JZ zero
+PUSH 99
+JMP end
+
+zero:
+POP
+PUSH 42
+
+end:
+PRINT
+HALT

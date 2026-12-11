@@ -1,0 +1,17 @@
+PUSH 0
+PUSH 20
+
+loop:
+PUSH 2
+SUB
+SWAP
+PUSH 1
+ADD
+SWAP
+JZ end
+JMP loop
+
+end:
+POP
+PRINT
+HALT
