@@ -1,6 +1,8 @@
 ## Stack-Based Programming Language
 
-This is a language written entirely by me, called blang. Blang uses a stack-based execution model, where values can be pushed to the stack, popped off the stack, operated on, or compared, there are also commands that show you the state of the stack, go to other places in the program, or end the program entirely. Programs are interpreted, not compiled, and run sequentially unless a jump modifies the program counter. On top of writing programs and running them, commands can be entered one at a time, where individual operations can be done.
+This is a language written entirely by me, called blang. Blang uses a stack-based execution model, where values can be pushed to the stack, popped off the stack, operated on, or compared, there are also commands that show you the state of the stack, go to other places in the program, or end the program entirely. Programs are interpreted, not compiled, and run sequentially unless a jump modifies the program counter.
+
+Run `main.py`, then enter a `.blang` file path at the prompt. Paths are relative to the project folder, so you can enter `examples/div-by-two.blang` or `my-program.blang` for a file in the project folder. Enter `END` to exit.
 
 ### Commands
 ---
